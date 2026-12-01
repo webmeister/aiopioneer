@@ -55,6 +55,7 @@ PROPS_ALL = [
     "system",
     "audio",
     "channel_level",
+    "player",
 ]
 
 
@@ -193,6 +194,10 @@ class PioneerAVRCli(aioconsole.AsynchronousCli):
     async def get_supported_media_controls(self, reader, writer) -> str:
         """Show the currently available media controls for the active zone."""
         return self.pioneer.properties.get_supported_media_controls(self.zone)
+
+    async def select_menu_item(self, reader, writer, path: str) -> str:
+        """Select an item from the player menu by its path."""
+        return await self.pioneer.select_menu_item(path)
 
     async def debug_listener(self, reader, writer, state: str) -> str:
         """Enable/disable the debug_listener parameter."""
@@ -342,6 +347,12 @@ class PioneerAVRCli(aioconsole.AsynchronousCli):
         media_control_parser.add_argument(
             "command", choices=MEDIA_CONTROL_COMMANDS_ALL, help="media control command"
         )
+        select_menu_item_parser = get_command_parser(self.select_menu_item)
+        select_menu_item_parser.add_argument(
+            "path",
+            help="menu item path, relative to the current screen or absolute if "
+            "starting with /",
+        )
         debug_listener_parser = get_command_parser(self.debug_listener)
         debug_listener_parser.add_argument(
             "state",
@@ -408,6 +419,7 @@ class PioneerAVRCli(aioconsole.AsynchronousCli):
             get_command(self.set_tuner_frequency, parser=tuner_frequency_parser),
             get_command(self.media_control, parser=media_control_parser),
             get_command(self.get_supported_media_controls),
+            get_command(self.select_menu_item, parser=select_menu_item_parser),
             get_command(self.debug_listener, parser=debug_listener_parser),
             get_command(self.debug_updater, parser=debug_updater_parser),
             get_command(self.debug_command, parser=debug_command_parser),

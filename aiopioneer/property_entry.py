@@ -1,5 +1,7 @@
 """aiopioneer property entry."""
 
+from collections.abc import Callable
+
 from .const import Zone
 from .decoders.code_map import CodeMapBase
 from .exceptions import AVRUnknownCommandError
@@ -17,6 +19,7 @@ class AVRCommand:
         is_query_command: bool = False,
         wait_for_response: bool = False,
         retry_on_fail: bool = False,
+        final_response: Callable[[str], str | None] = None,
     ):
         self.name = name
         self.avr_commands = avr_commands
@@ -25,6 +28,9 @@ class AVRCommand:
         self.is_query_command = is_query_command
         self.wait_for_response = wait_for_response
         self.retry_on_fail = retry_on_fail
+        ## For multi-line responses: maps the first response to the prefix of
+        ## the last response, or None if the first response is the last
+        self.final_response = final_response
 
     def __repr__(self):
         return (
@@ -34,7 +40,8 @@ class AVRCommand:
             f"avr_responses={repr(self.avr_responses)}, "
             f"is_query_command={self.is_query_command}, "
             f"wait_for_response={self.wait_for_response}, "
-            f"retry_on_fail={self.retry_on_fail})"
+            f"retry_on_fail={self.retry_on_fail}, "
+            f"final_response={self.final_response})"
         )
 
     def setdefault(

@@ -7,6 +7,8 @@ import logging
 import time
 import traceback
 
+from collections.abc import Callable
+
 from .const import DEFAULT_PORT, DEFAULT_TIMEOUT, DEFAULT_SCAN_INTERVAL
 from .exceptions import (
     AVRError,
@@ -358,7 +360,12 @@ class AVRConnection:
             raise AVRUnavailableError from exc
         self._last_command_at = time.time()
 
-    async def _wait_for_response(self, command: str, response_prefix: str) -> str:
+    async def _wait_for_response(
+        self,
+        command: str,
+        response_prefix: str,
+        final_response: Callable[[str], str | None] = None,
+    ) -> str:
         """Wait for a response to a request."""
         debug_command = self.params.get_param(PARAM_DEBUG_COMMAND)
 
@@ -371,6 +378,10 @@ class AVRConnection:
             while self._response_queue:
                 response = self._response_queue.pop(0)
                 if response.startswith(response_prefix):
+                    if final_response and (final_prefix := final_response(response)):
+                        response_prefix = final_prefix
+                        final_response = None
+                        continue
                     if debug_command:
                         _LOGGER.debug(
                             "AVR command %s returned response: %s", command, response
@@ -385,6 +396,7 @@ class AVRConnection:
         response_prefix: str,
         rate_limit: bool = True,
         retry_count: int = 0,
+        final_response: Callable[[str], str | None] = None,
     ) -> str:
         """Send a raw command to the AVR and return the response."""
 
@@ -402,7 +414,9 @@ class AVRConnection:
                 await self.send_raw_command(command, rate_limit=rate_limit)
                 try:
                     response = await asyncio.wait_for(
-                        self._wait_for_response(command, response_prefix),
+                        self._wait_for_response(
+                            command, response_prefix, final_response
+                        ),
                         timeout=self._timeout,
                     )
                     stop_response_queue()

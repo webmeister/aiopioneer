@@ -87,6 +87,7 @@ class PioneerAVR(AVRConnection):
 
         ## Internal state
         self._update_lock = asyncio.Lock()
+        self._menu_lock = asyncio.Lock()
         self._updater_task = None
         self._zone_callback: dict[Zone, Callable[[None], None]] = {}
 
@@ -490,6 +491,7 @@ class PioneerAVR(AVRConnection):
                 response_prefix=response_prefix,
                 rate_limit=rate_limit,
                 retry_count=retry_count,
+                final_response=command_item.final_response,
             )
             if debug_command:
                 _LOGGER.debug(
@@ -914,6 +916,35 @@ class PioneerAVR(AVRConnection):
         # These commands are ALWAYS sent to zone 1 because each zone
         # does not have unique commands
         await self.send_command(command)
+
+    async def select_menu_item(self, path: str) -> None:
+        """
+        Select an item from the player menu by its path. The path is relative to
+        the current player screen, or to the top menu if it starts with /.
+        """
+        if not path:
+            return
+
+        command_queue = self.properties.command_queue
+        async with self._menu_lock:
+            if not {"screen_toplevel", "items"} <= self.properties.player.keys():
+                await self.send_command("query_player_screen")
+                await command_queue.wait()
+
+            if path.startswith("/"):
+                path = path.lstrip("/")
+                if not self.properties.player.get("screen_toplevel"):
+                    await self.send_command("media_top_menu")
+                    await command_queue.wait()
+
+            for item in filter(None, path.split("/")):
+                items = self.properties.player.get("items", {})
+                if (metadata := items.get(item)) is None:
+                    raise AVRCommandUnavailableError(
+                        command="select_menu_item", err_key="menu_item", item=item
+                    )
+                await self.send_command("player_screen_select", metadata["id"])
+                await command_queue.wait()
 
     async def set_source_name(self, source_id: int, source_name: str = None) -> None:
         """Renames an input to source_name. Reset to default if source_name is None."""

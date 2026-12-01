@@ -192,9 +192,10 @@ Send a raw command _command_ to the AVR.
 If _rate_limit_ is **True**, then rate limit the commands sent to the AVR in accordance with the `command_delay` parameter. <br/>
 Raises `AVRUnavailable` if the AVR is disconnected.
 
-_awaitable_ `AVRConnection.send_raw_request(`_command_: **str**, _response_prefix_: **str**, _rate_limit_: **bool** = **True**`)` -> **str** | **bool** | **None**
+_awaitable_ `AVRConnection.send_raw_request(`_command_: **str**, _response_prefix_: **str**, _rate_limit_: **bool** = **True**, _final_response_: **Callable**[[**str**], **str** | **None**] = **None**`)` -> **str** | **bool** | **None**
 
 Send a raw command _command_ to the AVR and wait for a response with prefix _response_prefix_.
+For multi-line responses, _final_response_ maps that response to the prefix of the last line, which is then waited for and returned instead, or to **None** if there are no further lines.
 Returns the response received from the AVR.<br/>
 Raises `AVRUnavailable` if the AVR is disconnected, `AVRResponseTimeoutError` on timeout, and `AVRCommandError` if the request returned an error.<br/>
 If _rate_limit_ is **True**, then rate limit the commands sent to the AVR in accordance with the `command_delay` parameter.
@@ -273,6 +274,10 @@ Set the DSP settings for the amplifier for zone _zone_.
 _awaitable_ `PioneerAVR.media_control(`_action_: **str**, _zone_: Zone = Zone.Z1`)` -> **bool**
 
 Perform media control activities such as play, pause, stop, fast forward or rewind.
+
+_awaitable_ `PioneerAVR.select_menu_item(`_path_: **str**`)` -> **None**
+
+Select an item from the player menu by its path, eg. `/Favorites/My Station`. The path is relative to the current player screen, or to the top menu if it starts with `/`.
 
 ## AVR zone callback methods
 

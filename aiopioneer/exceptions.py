@@ -222,6 +222,7 @@ CommandUnavailableErrorFormatText = {
     "set_amp_mode": "amp mode configuration not supported",
     "media_controls": "media controls not supported on source {source}",
     "media_action": "media action {action} not supported on source {source}",
+    "menu_item": "menu item {item} not found on player screen",
     "resolution_unavailable": "resolution {resolution} unavailable",
 }
 

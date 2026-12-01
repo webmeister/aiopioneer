@@ -110,6 +110,7 @@ Listed below are the public attributes of a `AVRProperties` object that contains
 | `audio` | **dict**[**str*- \| Zone, **str**] | Current AVR audio parameters
 | `system` | **dict**[**str*- \| Zone, **str**]| AVR system attributes
 | `channel_level` | **dict**[**str**, dict[Zone, **Any**]] | Current AVR channel level, indexed by zone and channel name
+| `player` | **dict**[**str**, **Any**] | Current media player screen and playback information: `state`, `screen_name`, `screen_toplevel`, `screen_index`, `items` (menu items on the current screen, indexed by name), `title`, `artist`, `album`, `position` (playback position in seconds) and `position_updated` (time when `position` was received)
 | `ip_control_port_n` | **str*- | IP control ports configured on the AVR (where `n` is the port index)
 
 ## Command line interface (CLI)
@@ -139,7 +140,7 @@ The CLI accepts all AVR commands, as well as the helper commands below. The `lis
 | `get_params` | | Show the currently active set of parameters
 | `get_user_params` | | Show the currently active set of user parameters
 | `set_user_params` | _params_ (JSON) | Set the user parameters to _params_ (see [CLI JSON arguments](#cli-json-arguments) below)
-| `get_properties` | \[ `--zones` \]<br>\[ `--power` \]<br>\[ `--volume` \]<br>\[ `--max_volume` \]<br>\[ `--mute` \]<br>\[ `--source_id` \]<br>\[ `--source_name` \]<br>\[ `--media_control_mode` \]<br>\[ `--tone` \]<br>\[ `--amp` \]<br>\[ `--tuner` \]<br>\[ `--dsp` \]<br>\[ `--video` \]<br>\[ `--system` \]<br>\[ `--audio` \]<br>\[ `--channel_level` \] | Show the current cached AVR properties for the specified property groups, or all property groups if none are specified
+| `get_properties` | \[ `--zones` \]<br>\[ `--power` \]<br>\[ `--volume` \]<br>\[ `--max_volume` \]<br>\[ `--mute` \]<br>\[ `--source_id` \]<br>\[ `--source_name` \]<br>\[ `--media_control_mode` \]<br>\[ `--tone` \]<br>\[ `--amp` \]<br>\[ `--tuner` \]<br>\[ `--dsp` \]<br>\[ `--video` \]<br>\[ `--system` \]<br>\[ `--audio` \]<br>\[ `--channel_level` \]<br>\[ `--player` \] | Show the current cached AVR properties for the specified property groups, or all property groups if none are specified
 | `get_scan_interval` | | Show the current scan interval.
 | `set_scan_interval` | _scan_interval_ (float) | Set the scan interval to _scan_interval_
 | `refresh` | [`--full`] | Refresh the cached AVR properties for the active zone, or all zones if `--full` is specified
@@ -152,6 +153,7 @@ The CLI accepts all AVR commands, as well as the helper commands below. The `lis
 | `set_tuner_frequency` | _band_ _frequency_ | Set the tuner band and frequency. (Use `set_tuner_band_am` or `set_tuner_band_fm` to set the band only)
 | `media_control` | `play` \| `pause` \| `stop` \| `previous` \| `next` \| `rw` \| `ff` \| `repeat` \| `shuffle` \| `favorite` | Send media control command for active zone
 | `get_supported_media_controls` | | Show the currently available media controls for the active zone
+| `select_menu_item` | _path_ | Select an item from the player menu by its path, eg. `"/Favorites/My Station"` (quote paths that contain spaces). The path is relative to the current player screen, or to the top menu if it starts with `/`
 | `debug_listener` | \[ `on` \| `off` \] | Enable/disable the `debug_listener` parameter
 | `debug_updater` | \[ `on` \| `off` \] | Enable/disable the `debug_updater` parameter
 | `debug_command` | \[ `on` \| `off` \] | Enable/disable the `debug_command` parameter

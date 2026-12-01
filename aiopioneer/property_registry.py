@@ -9,6 +9,11 @@ from .decoders.amp import PROPERTIES_AMP, EXTRA_COMMANDS_AMP
 from .decoders.audio import PROPERTIES_AUDIO
 from .decoders.code_map import CodeMapBase
 from .decoders.dsp import PROPERTIES_DSP
+from .decoders.player import (
+    PROPERTIES_PLAYER,
+    EXTRA_COMMANDS_PLAYER,
+    screen_final_response,
+)
 from .decoders.system import PROPERTIES_SYSTEM
 from .decoders.tuner import PROPERTIES_TUNER, EXTRA_COMMANDS_TUNER
 from .decoders.video import PROPERTIES_VIDEO
@@ -194,6 +199,11 @@ EXTRA_COMMANDS_MEDIA = [
     AVRCommand("media_enter", {Zone.Z1: "30PB"}),
     AVRCommand("media_return", {Zone.Z1: "31PB"}),
     AVRCommand("media_favorite", {Zone.Z1: "32PB"}),
+    AVRCommand(
+        "media_top_menu",
+        {Zone.Z1: ["36PB", "GBP"]},
+        final_response=screen_final_response,
+    ),
 ]
 EXTRA_COMMANDS_MHL = [
     AVRCommand("mhl_select", {Zone.Z1: ["00MHL", "MHL"]}),
@@ -242,7 +252,8 @@ PROPERTY_REGISTRY = AVRPropertyRegistry(
     + PROPERTIES_DSP
     + PROPERTIES_AUDIO
     + PROPERTIES_TUNER
-    + PROPERTIES_VIDEO,
+    + PROPERTIES_VIDEO
+    + PROPERTIES_PLAYER,
     extra_commands=EXTRA_COMMANDS_AMP
     + EXTRA_COMMANDS_TUNER
     + EXTRA_COMMANDS_IPOD
@@ -250,7 +261,8 @@ PROPERTY_REGISTRY = AVRPropertyRegistry(
     + EXTRA_COMMANDS_ADAPTERPORT
     + EXTRA_COMMANDS_BLUETOOTH
     + EXTRA_COMMANDS_MHL
-    + EXTRA_COMMANDS_MEDIA,
+    + EXTRA_COMMANDS_MEDIA
+    + EXTRA_COMMANDS_PLAYER,
 )
 
 

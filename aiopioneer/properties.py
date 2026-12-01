@@ -55,6 +55,7 @@ class AVRProperties:
         self.video: dict[str | Zone, Any] = {}
         self.system: dict[str | Zone, Any] = {}
         self.audio: dict[str | Zone, Any] = {}
+        self.player: dict[str, Any] = {}
 
         ## Complex object that holds multiple different props for the CHANNEL/DSP functions
         self.channel_level: dict[Zone, dict[str, Any]] = {}
@@ -90,6 +91,7 @@ class AVRProperties:
         self.video = {}
         self.system = {}
         self.audio = {}
+        self.player = {}
 
     def set_source_dict(self, sources: dict[int, str] | dict[str, str]) -> None:
         """Set source ID to name mapping."""
