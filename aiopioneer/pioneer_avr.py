@@ -19,7 +19,6 @@ from .const import (
     DEFAULT_TIMEOUT,
     DEFAULT_SCAN_INTERVAL,
     MIN_RESCAN_INTERVAL,
-    MEDIA_CONTROL_COMMANDS,
 )
 from .decode import process_raw_response
 from .decoders.amp import Volume
@@ -895,15 +894,15 @@ class PioneerAVR(AVRConnection):
         or rewind.
         """
         zone = self._check_zone(zone)
-        control_mode = self.properties.media_control_mode.get(zone)
-        if control_mode is None:
+        commands = self.properties.get_media_control_commands(zone)
+        if commands is None:
             raise AVRCommandUnavailableError(
                 command="media_control",
                 err_key="media_controls",
                 source=self.properties.source_name.get(zone),
             )
 
-        command = MEDIA_CONTROL_COMMANDS.get(control_mode, {}).get(action)
+        command = commands.get(action)
         if command is None:
             raise AVRCommandUnavailableError(
                 command="media_control",

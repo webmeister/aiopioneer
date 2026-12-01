@@ -65,6 +65,7 @@ Where a parameter is specified at more than one level, the higher priority param
 | `disabled_amp_listening_modes` | list[int] | `[]` | A list of listening mode IDs to be disabled. Listening mode IDs that are also specified in `enabled_amp_listening_modes` will be disabled. This list is predefined for some AVRs, and specifying this parameter manually will override the model specific default disable list
 | `video_resolution_modes` | list[str] | `['0', '1', '3', '4', '5', '6', '7', '8', '9']` | Sets the available video resolutions. Not all AVRs support the same resolution settings. This defaults to all of the latest resolutions from FY16
 | `mhl_source` | string | `null` | Sets the MHL source ID. This is used for media controls. This information cannot be queried automatically
+| `use_generic_media_commands` | bool | `false` | Use the generic media player commands for media controls on network sources. Some AVRs (eg. VSX-S510) do not support the network specific commands
 | `enabled_functions` | list[str] | `["basic", "audio", "amp", "dsp", "tone", "channel", "video", "tuner", "system", "display"]` | Change the functions that are enabled by the API, adding more functions will increase the amount of time it takes to complete a full init and update
 | `disable_auto_query` | bool | `false` | Set to `true` to disable auto queries on first zone power on for all functions apart from core functionality (power, source, volume and mute)
 | `am_frequency_step` | int | `null` | Optional setting to configure the tuner AM frequency step. If not specified, it will be queried from the AVR if supported by the AVR, otherwise it will be determined by stepping the frequency up and down when the AM tuner is first used
@@ -149,7 +150,7 @@ The CLI accepts all AVR commands, as well as the helper commands below. The `lis
 | `build_source_dict` | | Query the sources mapping from the AVR
 | `get_listening_modes` | | Show the set of available listening modes
 | `set_tuner_frequency` | _band_ _frequency_ | Set the tuner band and frequency. (Use `set_tuner_band_am` or `set_tuner_band_fm` to set the band only)
-| `media_control` | `play` \| `pause` \| `stop` \| `previous` \| `next` \| `rw` \| `ff` \| `repeat` \| `shuffle` | Send media control command for active zone
+| `media_control` | `play` \| `pause` \| `stop` \| `previous` \| `next` \| `rw` \| `ff` \| `repeat` \| `shuffle` \| `favorite` | Send media control command for active zone
 | `get_supported_media_controls` | | Show the currently available media controls for the active zone
 | `debug_listener` | \[ `on` \| `off` \] | Enable/disable the `debug_listener` parameter
 | `debug_updater` | \[ `on` \| `off` \] | Enable/disable the `debug_updater` parameter

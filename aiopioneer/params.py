@@ -49,6 +49,7 @@ PARAM_SPEAKER_SYSTEM_MODES = "amp_speaker_system_modes"
 ## All valid video resolution modes
 PARAM_VIDEO_RESOLUTION_MODES = "video_resolution_modes"
 PARAM_MHL_SOURCE = "mhl_source"
+PARAM_USE_GENERIC_MEDIA_COMMANDS = "use_generic_media_commands"
 
 ## Stores all the enabled high level categories for the AVR.
 PARAM_ENABLED_FUNCTIONS = "enabled_functions"
@@ -234,6 +235,7 @@ PARAM_DEFAULTS = {
     PARAM_ENABLED_LISTENING_MODES: [],
     PARAM_VIDEO_RESOLUTION_MODES: ["00", "01", "03", "04", "05", "06", "07", "08", "09"],
     PARAM_MHL_SOURCE: None,
+    PARAM_USE_GENERIC_MEDIA_COMMANDS: False,
     PARAM_TUNER_AM_FREQ_STEP: None,
 }
 
@@ -326,6 +328,7 @@ PARAM_MODEL_DEFAULTS = OrderedDict(
             {
                 PARAM_VOLUME_STEP_ONLY: True,
                 PARAM_DISABLE_AUTO_QUERY: True,
+                PARAM_USE_GENERIC_MEDIA_COMMANDS: True,
             },
         ),
         (

@@ -185,6 +185,16 @@ EXTRA_COMMANDS_BLUETOOTH = [  ## same as adapterport
     AVRCommand("bluetooth_top_menu", {Zone.Z1: ["27BT", "BT"]}),
     AVRCommand("bluetooth_sound_retriever_air", {Zone.Z1: ["28BT", "BT"]}),
 ]
+EXTRA_COMMANDS_MEDIA = [
+    AVRCommand("media_play", {Zone.Z1: "10PB"}),
+    AVRCommand("media_pause", {Zone.Z1: "11PB"}),
+    AVRCommand("media_previous", {Zone.Z1: "12PB"}),
+    AVRCommand("media_next", {Zone.Z1: "13PB"}),
+    AVRCommand("media_stop", {Zone.Z1: "20PB"}),
+    AVRCommand("media_enter", {Zone.Z1: "30PB"}),
+    AVRCommand("media_return", {Zone.Z1: "31PB"}),
+    AVRCommand("media_favorite", {Zone.Z1: "32PB"}),
+]
 EXTRA_COMMANDS_MHL = [
     AVRCommand("mhl_select", {Zone.Z1: ["00MHL", "MHL"]}),
     AVRCommand("mhl_up", {Zone.Z1: ["01MHL", "MHL"]}),
@@ -239,7 +249,8 @@ PROPERTY_REGISTRY = AVRPropertyRegistry(
     + EXTRA_COMMANDS_NETWORK
     + EXTRA_COMMANDS_ADAPTERPORT
     + EXTRA_COMMANDS_BLUETOOTH
-    + EXTRA_COMMANDS_MHL,
+    + EXTRA_COMMANDS_MHL
+    + EXTRA_COMMANDS_MEDIA,
 )
 
 

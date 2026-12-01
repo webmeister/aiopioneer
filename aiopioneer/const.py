@@ -240,6 +240,14 @@ MEDIA_CONTROL_COMMANDS = {
         "next": "mhl_next",
         "previous": "mhl_previous",
     },
+    "GENERIC": {
+        "play": "media_play",
+        "pause": "media_pause",
+        "stop": "media_stop",
+        "next": "media_next",
+        "previous": "media_previous",
+        "favorite": "media_favorite",
+    },
 }
 MEDIA_CONTROL_COMMANDS_ALL = set(
     sum([list(v.keys()) for v in MEDIA_CONTROL_COMMANDS.values()], [])

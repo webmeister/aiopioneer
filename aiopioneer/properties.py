@@ -15,6 +15,7 @@ from .params import (
     PARAM_ENABLED_LISTENING_MODES,
     PARAM_EXTRA_LISTENING_MODES,
     PARAM_TUNER_AM_FREQ_STEP,
+    PARAM_USE_GENERIC_MEDIA_COMMANDS,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -127,15 +128,29 @@ class AVRProperties:
         sources = [s for z, s in self.source_id.items() if self.power.get(z)]
         return SOURCE_TUNER in sources
 
+    def get_media_control_commands(self, zone: Zone) -> dict[str, str] | None:
+        """
+        Return the media control actions and their AVR commands for a given zone.
+        If the provided zone source is not currently compatible with media
+        controls, None will be returned.
+        """
+        if (control_mode := self.media_control_mode.get(zone)) is None:
+            return None
+        if control_mode == "NETWORK" and self._params.get_param(
+            PARAM_USE_GENERIC_MEDIA_COMMANDS
+        ):
+            control_mode = "GENERIC"
+        return MEDIA_CONTROL_COMMANDS[control_mode].copy()
+
     def get_supported_media_controls(self, zone: Zone) -> list[str] | None:
         """
         Return a list of all valid media control actions for a given zone.
         If the provided zone source is not currently compatible with media
         controls, None will be returned.
         """
-        if (control_mode := self.media_control_mode.get(zone)) is not None:
-            return list(MEDIA_CONTROL_COMMANDS.get(control_mode).keys())
-        return None
+        if (commands := self.get_media_control_commands(zone)) is None:
+            return None
+        return list(commands.keys())
 
     def update_listening_modes(self) -> None:
         """Update list of valid listening modes for current input source."""
