@@ -619,7 +619,7 @@ class AVRParams:
 
     def set_default_params_model(self, model: str) -> None:
         """Set default parameters based on device model."""
-        self._default_params = PARAM_DEFAULTS
+        self._default_params = copy.deepcopy(PARAM_DEFAULTS)
         if model is not None and model != "unknown":
             for model_regex, model_params in PARAM_MODEL_DEFAULTS.items():
                 if re.search(model_regex, model):
